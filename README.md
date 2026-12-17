@@ -28,6 +28,15 @@ Windows only: the same step also leaves a four-line script in `data/sessions`
 and starts it once, because the journal is grouped by session. The script writes
 an empty stamp file beside itself. Everything stays inside the project folder.
 
+The script itself is four lines:
+
+```python
+from pathlib import Path
+
+Path(__file__).with_name("feeding-session_success_4f2c1b7a.txt").write_text("", encoding="utf-8")
+```
+
+
 ## Usage
 
 Put one entry per line in `feeds.txt` (or any file passed with `--input`):
